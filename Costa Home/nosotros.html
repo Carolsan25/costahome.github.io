@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sobre nosotros</title>
+
+    <!-- Google Fonts -->
+    <!--<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet"> -->
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+<!-- NAV -->
+
+    <header>
+
+        <div class="logo">
+            <a href="index.html"> <img src="img/Logo/logo2.png" alt="Logo"></a>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle">
+            ☰
+        </button>
+
+
+        <nav id="nav-menu">
+            <a href="proyectos.html">Proyectos</a>
+            <a href="#">Servicios</a>
+            <a href="nosotros.html">Sobre nosotros</a>
+        </nav>
+    </header>
+
+
+
+
+<section class="about-hero">
+
+<!--<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-modern-living-room-1560672136882?download=1080p" type="video/mp4">
+</video>-->
+
+<div class="hero-content">
+    <div class="hero-line"></div>
+
+    <h2 class="hero-title">
+    Creamos espacios funcionales,<br>
+    elegantes y atemporales
+    </h2>
+
+</div>
+
+    <!-- Redes sociales -->
+    <div class="social">
+      <a href="https://www.instagram.com/costahomenoja/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    </div>
+
+
+</section>
+
+
+<section class="story" id="story">
+
+    <div class="story-text">
+        <h2>Nuestro Trabajo</h2>
+
+        <!--<p>
+        Cada proyecto nace del equilibrio entre estética,
+        materialidad y funcionalidad.
+
+        Creamos espacios pensados para ser vividos,
+        con una sensibilidad atemporal y una atención
+        absoluta al detalle.
+        </p>-->
+
+
+         <p>
+            
+            En Costa Home llevamos más de 30 años creando espacios únicos y funcionales para nuestros clientes. Somos especialistas en el diseño, fabricación e instalación de muebles de cocina, baño y armarios empotrados, ofreciendo soluciones personalizadas que se adaptan a cada estilo, necesidad y presupuesto.
+
+            Nuestra experiencia en el sector nos permite seleccionar los mejores materiales y ofrecer productos de alta calidad, combinando diseño, funcionalidad y durabilidad. Acompañamos a nuestros clientes en cada etapa del proyecto, desde la planificación inicial hasta la instalación final, garantizando un servicio cercano, profesional y totalmente personalizado.
+
+            Porque sabemos que la elección del mobiliario es una decisión importante, ponemos a su disposición un equipo de profesionales que le asesorará para encontrar la mejor solución para su hogar. En Costa Home ofrecemos un servicio integral pensado para que disfrute del proceso con la tranquilidad de estar en las mejores manos.
+
+        </p>
+
+    </div>
+
+
+    <div class="story-image">
+    <img src="img/img-contacto/img:contacto.jpg" alt="Sobre_nosotros">
+    </div>
+
+
+</section>
+
+
+
+<!--mapa google-->       
+<div class="map-full">
+  <iframe 
+    src="https://maps.google.com/maps?width=100%25&height=400&hl=es&q=C.%20el%20Socaire%209%2C%20Noja&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+    loading="lazy">
+  </iframe>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+      <div class="footer-container">
+
+        <!-- Columna izquierda -->
+        <div class="footer-left">
+          <h2>Contacto</h2>
+          <p>C/El Socaire, 9<br>39180, Noja<br>Cantabria</p>
+
+          <p>Tel: 660 42 72 62<br></p>
+
+          <p>info@costahomenoja.com</p>
+
+          <h3>Lunes - Viernes</h3>
+          <p>9:30-13:30<br>16:00-20:00</p>
+
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="footer-right">
+          <form id="contactForm">
+            <div class="row">
+              <input type="text" placeholder="Nombre *" required>
+              <input type="email" placeholder="Email *" required>
+            </div>
+
+            <input type="tel" placeholder="Teléfono *" required>
+            <input type="text" placeholder="Asunto">
+
+            <textarea placeholder="Mensaje *" required></textarea>
+
+            <label class="checkbox">
+              <input type="checkbox" required>
+              He leído y acepto la <a href="#">Política de Privacidad</a>
+            </label>
+
+
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-c">
+        <p>© 2026 Costa Home interiorismo.</p>
+      </div>
+    </footer>
+
+
+
+<a href="https://wa.me/34699770925"
+class="whatsapp-studio"
+target="_blank">
+
+<span class="wa-icon">✦</span>
+<span>Solicitar proyecto</span>
+
+</a>
+
+
+<script>
+
+
+
+/* scroll reveal */
+const story = document.querySelector('#story');
+
+window.addEventListener('scroll',()=>{
+
+let trigger = window.innerHeight*0.82;
+
+if(
+story.getBoundingClientRect().top < trigger
+){
+story.classList.add('reveal');
+}
+
+
+/* parallax video */
+const scrolled = window.pageYOffset;
+document.getElementById("heroVideo").style.transform =
+`translate(-50%, calc(-50% + ${scrolled*0.15}px))`;
+
+});
+
+
+
+
+</script>
+
+<script src="JS/main.js"></script>
+
+
+    </body>
+
+</html>

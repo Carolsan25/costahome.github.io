@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proyectos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+ <header>
+     <div class="logo">
+         <a href="index.html"><img src="img/Logo/logo2.png" alt="Logo"></a>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle">
+            ☰
+        </button>
+
+
+        <nav id="nav-menu">
+            <a href="proyectos.html">Proyectos</a>
+            <a href="#">Servicios</a>
+            <a href="nosotros.html">Sobre nosotros</a>
+        </nav>
+    </header>
+
+
+    <!-- Redes sociales -->
+    <div class="social">
+      <a href="https://www.instagram.com/costahomenoja/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    
+
+
+<section class="contenedor">
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button class="active" data-filter="all">Todos</button>
+    <button data-filter="cocinas">Cocinas</button>
+    <button data-filter="banos">Baños</button>
+    <button data-filter="mobiliario">Mobiliario</button>
+    <button data-filter="hogar">Hogar</button>
+  </div>
+
+  <!-- Galería -->
+  <div class="galeria">
+
+    <div class="item hogar">
+      <img src="img/img-index/carrusel-4.jpg">
+    </div>
+
+    <div class="item hogar">
+      <img src="img/img-index/carrusel-6.jpg">
+    </div>
+
+    <div class="item hogar">
+      <img src="img/img-index/ba%C3%B1o2-inicial.jpg">
+    </div>
+
+    <div class="item mobiliario">
+      <img src="img/img-index/cocina-inicial.jpg">
+    </div>
+
+    <div class="item cocinas">
+      <img src="img/img-index/ba%C3%B1o2-inicial.jpg">
+    </div>
+
+    <div class="item banos">
+      <img src="img/img-index/carrusel-2.jpg">
+    </div>
+
+  </div>
+
+</section>
+
+
+   
+    
+    
+    <footer class="footer">
+      <div class="footer-container">
+
+        <!-- Columna izquierda -->
+        <div class="footer-left">
+          <h2>Contacto</h2>
+          <p>C/El Socaire, 9<br>39180, Noja<br>Cantabria</p>
+
+          <p>Tel: 660 42 72 62<br></p>
+
+          <p>info@costahomenoja.com</p>
+
+          <h3>Lunes - Viernes</h3>
+          <p>9:30-13:30<br>16:00-20:00</p>
+
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="footer-right">
+          <form id="contactForm">
+            <div class="row">
+              <input type="text" placeholder="Nombre *" required>
+              <input type="email" placeholder="Email *" required>
+            </div>
+
+            <input type="tel" placeholder="Teléfono *" required>
+            <input type="text" placeholder="Asunto">
+
+            <textarea placeholder="Mensaje *" required></textarea>
+
+            <label class="checkbox">
+              <input type="checkbox" required>
+              He leído y acepto la <a href="#">Política de Privacidad</a>
+            </label>
+
+
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-c">
+        <p>© 2026 Costa Home interiorismo.</p>
+      </div>
+    </footer>
+
+<a href="https://wa.me/34699770925"
+class="whatsapp-studio"
+target="_blank">
+
+<span class="wa-icon">✦</span>
+<span>Solicitar proyecto</span>
+
+</a>
+
+
+    
+<script>
+
+
+
+
+
+const botones = document.querySelectorAll(".filtros button");
+const items = document.querySelectorAll(".item");
+
+botones.forEach(boton => {
+  boton.addEventListener("click", () => {
+
+    // activar botón
+    botones.forEach(btn => btn.classList.remove("active"));
+    boton.classList.add("active");
+
+    const filtro = boton.dataset.filter;
+
+    items.forEach(item => {
+
+      if (filtro === "all" || item.classList.contains(filtro)) {
+        item.classList.remove("hide");
+        item.classList.add("show");
+      } else {
+        item.classList.remove("show");
+        item.classList.add("hide");
+      }
+
+    });
+
+  });
+});
+
+
+// LIGHTBOX
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const closeBtn = document.querySelector(".close");
+
+document.querySelectorAll(".item img").forEach(img => {
+  img.addEventListener("click", () => {
+    lightbox.style.display = "flex";
+    lightboxImg.src = img.src;
+  });
+});
+
+closeBtn.addEventListener("click", () => {
+  lightbox.style.display = "none";
+});
+
+lightbox.addEventListener("click", (e) => {
+  if (e.target !== lightboxImg) {
+    lightbox.style.display = "none";
+  }
+});
+
+
+</script>
+
+
+<script src="JS/main.js"></script>
+    
+
+
+<div id="lightbox" class="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" class="lightbox-img" alt="">
+</div>
+
+
+</body>
+</html>
